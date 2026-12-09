@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hyperlocal air quality monitoring dashboard with sample Chennai station data.">
+  <title>Hyperlocal AQI | Air quality, street by street</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Hyperlocal AQI home"><span class="brand-mark"><i></i><i></i><i></i><i></i><i></i><i></i></span>Hyperlocal AQI</a>
+    <nav aria-label="Main navigation">
+      <a href="#dashboard">Dashboard</a><a href="#explore">Explore stations</a><a href="#calculator">AQI calculator</a><a href="#how">How it works</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="eyebrow"><span class="live-dot"></span> CITY AIR QUALITY OVERVIEW</div>
+      <h1>Air quality,<br><span>street by street.</span></h1>
+      <p class="hero-copy">Understand the air around your neighbourhood with a hyperlocal view of air quality indicators across Chennai.</p>
+      <div class="hero-actions"><a class="button button-dark" href="#dashboard">Explore dashboard <span aria-hidden="true">↘</span></a><a class="text-link" href="#how">How the system works</a></div>
+      <div class="hero-tags"><span>PM2.5</span><span>PM10</span><span>NO₂</span><span>SO₂</span><span>CO</span><span>O₃</span></div>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-stamp"><strong>LOCAL</strong><span>AIR DATA<br>DEMO</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="dashboard">
+    <div class="container">
+      <div class="section-heading"><div><div class="eyebrow">01 / OVERVIEW</div><h2>Chennai air snapshot</h2><p class="section-copy">A quick view of the sample readings from the monitoring stations.</p></div><div class="updated" id="apiStatus"><span class="status-dot"></span> Connecting to Java API…</div></div>
+      <div class="overview-grid">
+        <article class="card average-card">
+          <div class="card-kicker">CITY AVERAGE AQI <span class="info-mark" title="Average of the sample stations">i</span></div>
+          <div class="average-row"><div class="aqi-number" id="avg">--</div><div><div class="category-name" id="category">Loading</div><div class="muted" id="count">Getting station data…</div></div></div>
+          <div class="aqi-scale" aria-label="AQI category scale"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="extremes"><div><small>Cleanest sample station</small><strong id="cleanest">--</strong></div><div><small>Highest sample AQI</small><strong id="worst">--</strong></div></div>
+        </article>
+        <article class="card metric-card"><div class="metric-icon">⌖</div><div class="card-kicker">MONITORING POINTS</div><div class="metric-value" id="stationCount">--</div><p class="muted">Sample stations represented</p></article>
+        <article class="card metric-card"><div class="metric-icon">◉</div><div class="card-kicker">POLLUTANTS TRACKED</div><div class="metric-value">06</div><p class="muted">Key air quality indicators</p></article>
+      </div>
+      <p class="data-notice"><strong>Demo data:</strong> Station readings shown here are illustrative sample values, not live sensor measurements or official CPCB data.</p>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="explore">
+    <div class="container">
+      <div class="section-heading"><div><div class="eyebrow">02 / STATION EXPLORER</div><h2>Explore local stations</h2><p class="section-copy">Choose a station to inspect its AQI and pollutant breakdown.</p></div></div>
+      <div class="explorer-grid">
+        <aside class="card station-panel">
+          <div class="station-panel-head"><h3>Stations</h3><span class="count-pill" id="listCount">12 points</span></div>
+          <label class="search-box"><span>⌕</span><input id="stationSearch" type="search" placeholder="Search area or zone…" aria-label="Search stations"></label>
+          <div class="filter-row"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Residential">Residential</button><button class="filter" data-filter="Traffic">Traffic</button><button class="filter" data-filter="Industrial">Industrial</button></div>
+          <div id="stations" class="station-list" aria-live="polite">Loading sample stations…</div>
+        </aside>
+        <div class="detail-column">
+          <article class="card station-detail">
+            <div class="detail-top"><div><div class="eyebrow">SELECTED MONITORING POINT</div><h3 id="stationName">Choose a station</h3><p class="muted" id="stationMeta">Station information will appear here.</p></div><div class="detail-score" id="stationAqi">--</div></div>
+            <div class="detail-category"><span id="categoryPill" class="category-pill">Awaiting data</span><span id="dominant" class="muted"></span></div>
+            <div class="pollutant-grid" id="pollutants"><div class="empty-state">Select a station to view pollutant levels.</div></div>
+          </article>
+          <article class="card map-card">
+            <div class="map-heading"><div><h3>Station distribution</h3><p class="muted">Schematic location view · not a navigation map</p></div><span class="map-key"><i></i> Station points</span></div>
+            <div id="stationMap" class="station-map" aria-label="Schematic station map of Chennai"><div class="map-water">BAY OF BENGAL</div><div class="map-road road-a"></div><div class="map-road road-b"></div><div class="map-road road-c"></div><div id="mapPoints"></div><div class="map-caption">CHENNAI · TAMIL NADU</div></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="container calculator-layout">
+      <div><div class="eyebrow">03 / AQI TOOL</div><h2>Calculate a sample AQI</h2><p class="section-copy">Enter one or more pollutant concentrations. The Java backend calculates the sub-indices and returns the highest one as the sample AQI.</p><div class="formula-note"><strong>Powered by Java + Spring Boot</strong><span>The calculation uses the breakpoint tables configured in this demo project.</span></div></div>
+      <form class="card calculator-card" id="calculatorForm">
+        <div class="form-head"><h3>Pollutant readings</h3><span class="optional">Enter available values</span></div>
+        <div class="form-grid">
+          <label>PM2.5 <small>µg/m³</small><input name="pm25" type="number" min="0" step="any" placeholder="e.g. 42.5"></label>
+          <label>PM10 <small>µg/m³</small><input name="pm10" type="number" min="0" step="any" placeholder="e.g. 88"></label>
+          <label>NO₂ <small>µg/m³</small><input name="no2" type="number" min="0" step="any" placeholder="e.g. 31"></label>
+          <label>SO₂ <small>µg/m³</small><input name="so2" type="number" min="0" step="any" placeholder="e.g. 9"></label>
+          <label>CO <small>mg/m³</small><input name="co" type="number" min="0" step="any" placeholder="e.g. 0.8"></label>
+          <label>O₃ <small>µg/m³</small><input name="o3" type="number" min="0" step="any" placeholder="e.g. 22"></label>
+        </div>
+        <button class="button button-dark submit-button" type="submit">Calculate AQI <span>→</span></button>
+        <div id="calculationResult" class="calculation-result" aria-live="polite">Your AQI result will appear here.</div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="how">
+    <div class="container">
+      <div class="eyebrow">04 / THE WORKFLOW</div><h2>From sensor to insight.</h2><p class="dark-copy">A simple full-stack architecture that connects air quality readings with a useful dashboard.</p>
+      <div class="steps-grid"><article><span>01</span><h3>Collect</h3><p>Sensor nodes can measure PM2.5, PM10, NO₂, SO₂, CO and O₃ around selected locations.</p></article><article><span>02</span><h3>Calculate</h3><p>The Java service applies pollutant breakpoint ranges and identifies the highest sub-index.</p></article><article><span>03</span><h3>Visualize</h3><p>The responsive website calls Spring Boot REST endpoints and presents the station results.</p></article></div>
+    </div>
+  </section>
+</main>
+<footer><div class="container footer-inner"><a class="brand footer-brand" href="#top">Hyperlocal AQI</a><span>Java · Spring Boot · HTML · CSS · JavaScript</span><span>Academic demonstration project</span></div></footer>
+<script src="/app.js"></script>
+</body>
+</html>
